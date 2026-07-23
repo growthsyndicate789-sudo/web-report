@@ -67,6 +67,22 @@ const HOME_DOC_HTML = `
       <li class="warn">⚠️ ระวังต้องตั้งชื่อ key (client id) ให้เหมือนกันทั้ง 3 ตัวแปร ไม่งั้นจะจับคู่กันไม่ถูก</li>
     </ul>
   </li>
+  <li>เข้าถึงโค้ดโปรเจกต์ (ทำครั้งเดียวต่อคน ข้ามได้ถ้าเคยทำแล้ว)
+    <ul>
+      <li>ขอให้แอดมินเพิ่มเราเป็น collaborator ที่ <a href="https://github.com/growthsyndicate789-sudo/web-report" target="_blank" rel="noopener">github.com/growthsyndicate789-sudo/web-report</a> (สิทธิ์ <b>Write</b>)</li>
+      <li>รับคำเชิญใน GitHub แล้วโหลดโค้ดลงเครื่องครั้งแรกด้วยคำสั่ง (รันในเทอร์มินัล)<br/>
+        <code>git clone https://github.com/growthsyndicate789-sudo/web-report.git</code></li>
+    </ul>
+  </li>
+  <li>ให้ <b>Claude Code</b> สร้างหน้า dashboard ให้อัตโนมัติ
+    <ul>
+      <li>เปิด Claude Code ในโฟลเดอร์ <code>web-report</code> ที่โหลดมา แล้วพิมพ์ (แก้ชื่อ/client id ให้ตรงกับลูกค้าจริง — ใช้ client id เดียวกับที่ตั้งไว้ใน <code>ACCOUNTS</code>/<code>PAGE_IDS</code>/<code>PAGE_TOKENS</code> ด้านบน)<br/>
+        <code style="display:block;margin-top:6px;padding:8px;background:#04150E;border-radius:6px;">"เพิ่มลูกค้าใหม่ชื่อ [ชื่อแบรนด์ลูกค้า] client_id คือ [xxx] — ตั้งค่าใน Cloudflare Variables เรียบร้อยแล้ว ช่วยสร้างหน้า dashboard ให้หน่อย แล้ว commit push ขึ้น GitHub ให้ด้วย"</code></li>
+      <li>Claude Code จะสร้างไฟล์หน้าเว็บให้เองตาม pattern เดียวกับลูกค้ารายอื่น (อ่านวิธีทำจากไฟล์ <code>AGENTS.md</code> ในโปรเจกต์) แล้ว push ขึ้น GitHub ให้ทันที</li>
+      <li>เว็บจะขึ้นให้อัตโนมัติภายในไม่กี่นาทีหลัง push (Cloudflare Pages ต่อกับ GitHub ไว้แล้ว ไม่ต้องอัปโหลดไฟล์เองอีก)</li>
+      <li class="warn">⚠️ ถ้ารู้ <b>AOV</b> (ยอดขายเฉลี่ยต่อลูกค้า 1 ราย) ของลูกค้ารายนี้แล้ว บอก Claude Code ไปในประโยคเดียวกันด้วย ไม่งั้นจะใส่เป็นค่าประมาณไปก่อน</li>
+    </ul>
+  </li>
 </ol>
 `;
 

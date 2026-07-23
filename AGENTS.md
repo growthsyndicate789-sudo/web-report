@@ -62,7 +62,7 @@ keyed by `CLIENT_ID`:
 
 - `META_TOKEN` (secret) — shared ads_read access token
 - `PAGE_TOKENS` (secret) — JSON map of `{ client_id: page_access_token }`
-- `ACCOUNTS` (text) — JSON map of `{ client_id: ad_account_id }`
+- `AD_ACCOUNTS` (text) — JSON map of `{ client_id: ad_account_id }`
 - `PAGE_IDS` (text, optional) — JSON map of `{ client_id: page_id }`
 - `ALLOWED_ORIGIN` (text) — comma-separated list of allowed CORS origins
 - `password` (secret) — gates the `/home` onboarding-docs endpoint
@@ -71,16 +71,23 @@ Endpoints: `/clients`, `/home?password=x`, `/insights?client=x&days=90`,
 `/ads?client=x&days=90`, `/all?client=x&days=90`, `/img?client=x&ad=<adId>`.
 
 When adding a new endpoint or client-facing behavior, keep the same
-`client_id`-keyed pattern so it stays consistent across `ACCOUNTS`,
+`client_id`-keyed pattern so it stays consistent across `AD_ACCOUNTS`,
 `PAGE_TOKENS`, and `PAGE_IDS`.
 
 ## Deployment
 
-- Frontend → **Cloudflare Pages** (`gw-report.pages.dev`)
+- Source of truth: GitHub repo `growthsyndicate789-sudo/web-report`
+  (`main` branch)
+- Frontend → **Cloudflare Pages** project `gw-reports`
+  (`gw-reports.pages.dev`), Git-connected — auto-deploys on push to `main`
 - Backend → **Cloudflare Worker** named `report-backend`
-  (`report-backend.growthsyndicate789.workers.dev`)
-- This directory is not currently a git repository and there is no CI —
-  changes are deployed by uploading files directly to Cloudflare.
+  (`report-backend.growthsyndicate789.workers.dev`), Git-connected via
+  Workers Builds (`wrangler.toml` at repo root) — also auto-deploys on
+  push to `main`
+- Env vars/secrets (`AD_ACCOUNTS`, `PAGE_IDS`, `PAGE_TOKENS`, `META_TOKEN`,
+  `ALLOWED_ORIGIN`, `password`) live only in the Cloudflare dashboard, not
+  in git — pushing code never touches them
+- To ship a change: commit + `git push` to `main`. No manual upload step.
 
 ## Adding a New Client (checklist)
 
@@ -94,10 +101,10 @@ When adding a new endpoint or client-facing behavior, keep the same
    token**.
 5. In the Cloudflare dashboard → Workers & Pages → `report-backend` →
    Settings → Variables and secrets, add the new client under the same
-   `client_id` key in all three of `ACCOUNTS`, `PAGE_IDS`, and
+   `client_id` key in all three of `AD_ACCOUNTS`, `PAGE_IDS`, and
    `PAGE_TOKENS`. The key **must match exactly** across all three or the
    client's data won't resolve.
-   ⚠️ `ACCOUNTS` and `PAGE_IDS` are raw JSON text — a single syntax
+   ⚠️ `AD_ACCOUNTS` and `PAGE_IDS` are raw JSON text — a single syntax
    mistake (e.g. a missing `"` around a value) makes the whole map fail
    to parse, which silently breaks **every** client, not just the new
    one (`worker.js` falls back to `{}` on parse failure). After editing,

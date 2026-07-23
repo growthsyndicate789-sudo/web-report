@@ -17,7 +17,7 @@
  *                            ตัวอย่าง: {"wanthara":"<page token ของ wanthara>","orx_coconut":"<page token ของ orx_coconut>"}
  *  ALLOWED_ORIGIN (Text)   = https://gw-report.pages.dev   ← ห้ามมี / ต่อท้าย (path เช่น /spa, /coconut ใช้ origin เดียวกันได้เลย)
  *                            ใส่ได้หลายค่า คั่นด้วย comma: https://gw-report.pages.dev,https://gw-reports.pages.dev
- *  ACCOUNTS       (Text)   = {"wanthara":"2002311060414023","orx_coconut":"<ad account id ของ orx_coconut>"}
+ *  AD_ACCOUNTS    (Text)   = {"wanthara":"2002311060414023","orx_coconut":"<ad account id ของ orx_coconut>"}
  *  PAGE_IDS       (Text, ไม่บังคับ) = {"wanthara":"<page id>","orx_coconut":"<page id>"}
  *                            ใส่ตรงๆ ถ้ารู้ page id อยู่แล้ว (ดูได้จาก การตั้งค่าเพจ > เกี่ยวกับ) แม่นยำกว่าและเร็วกว่า
  *                            การให้ worker เดาจาก PAGE_TOKENS ผ่าน /me เอง — ใช้กรองแอดที่บัญชีเดียวกันแต่โพสต์
@@ -62,7 +62,7 @@ const HOME_DOC_HTML = `
     <ul>
       <li>หาเมนูซ้ายมือชื่อ <b>Compute</b> เลือก <b>Workers &amp; Pages</b> → <b>report-backend</b> → <b>Settings</b></li>
       <li>ใต้หัวข้อ <b>Variables and secrets</b> กดปุ่มดินสอ (แก้ไข)</li>
-      <li>นำ <b>ad account id</b> ไปเพิ่มใน <code>ACCOUNTS</code>, <b>page id</b> ไปเพิ่มใน <code>PAGE_IDS</code>,
+      <li>นำ <b>ad account id</b> ไปเพิ่มใน <code>AD_ACCOUNTS</code>, <b>page id</b> ไปเพิ่มใน <code>PAGE_IDS</code>,
         <b>page access token</b> ไปเพิ่มใน <code>PAGE_TOKENS</code></li>
       <li class="warn">⚠️ ระวังต้องตั้งชื่อ key (client id) ให้เหมือนกันทั้ง 3 ตัวแปร ไม่งั้นจะจับคู่กันไม่ถูก</li>
     </ul>
@@ -76,7 +76,7 @@ const HOME_DOC_HTML = `
   </li>
   <li>ให้ <b>Claude Code</b> สร้างหน้า dashboard ให้อัตโนมัติ
     <ul>
-      <li>เปิด Claude Code ในโฟลเดอร์ <code>web-report</code> ที่โหลดมา แล้วพิมพ์ (แก้ชื่อ/client id ให้ตรงกับลูกค้าจริง — ใช้ client id เดียวกับที่ตั้งไว้ใน <code>ACCOUNTS</code>/<code>PAGE_IDS</code>/<code>PAGE_TOKENS</code> ด้านบน)<br/>
+      <li>เปิด Claude Code ในโฟลเดอร์ <code>web-report</code> ที่โหลดมา แล้วพิมพ์ (แก้ชื่อ/client id ให้ตรงกับลูกค้าจริง — ใช้ client id เดียวกับที่ตั้งไว้ใน <code>AD_ACCOUNTS</code>/<code>PAGE_IDS</code>/<code>PAGE_TOKENS</code> ด้านบน)<br/>
         <code style="display:block;margin-top:6px;padding:8px;background:#04150E;border-radius:6px;">"เพิ่มลูกค้าใหม่ชื่อ [ชื่อแบรนด์ลูกค้า] client_id คือ [xxx] — ตั้งค่าใน Cloudflare Variables เรียบร้อยแล้ว ช่วยสร้างหน้า dashboard ให้หน่อย แล้ว commit push ขึ้น GitHub ให้ด้วย"</code></li>
       <li>Claude Code จะสร้างไฟล์หน้าเว็บให้เองตาม pattern เดียวกับลูกค้ารายอื่น (อ่านวิธีทำจากไฟล์ <code>AGENTS.md</code> ในโปรเจกต์) แล้ว push ขึ้น GitHub ให้ทันที</li>
       <li>เว็บจะขึ้นให้อัตโนมัติภายในไม่กี่นาทีหลัง push (Cloudflare Pages ต่อกับ GitHub ไว้แล้ว ไม่ต้องอัปโหลดไฟล์เองอีก)</li>
@@ -116,7 +116,7 @@ export default {
       });
 
     const url = new URL(request.url);
-    const accounts = safeParse(env.ACCOUNTS) || {};
+    const accounts = safeParse(env.AD_ACCOUNTS) || {};
     const pageTokens = safeParse(env.PAGE_TOKENS) || {};
     // ทางเลือก: ใส่ Page ID ตรงๆ แทนการเดาจาก token ผ่าน /me (เผื่อ /me ใช้ไม่ได้กับบางเคส/token บางแบบ)
     // Variables and secrets (Text) ชื่อ PAGE_IDS = {"wanthara":"<page id>","orx_coconut":"<page id>"}

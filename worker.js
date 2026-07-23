@@ -15,7 +15,7 @@
  *                            เอาแต่ละ token มาจาก /me/accounts?fields=name,access_token (ของเพจนั้นๆ)
  *                            (จำเป็นสำหรับโฆษณาแบบ Promoted post — User Token ใช้ไม่ได้)
  *                            ตัวอย่าง: {"wanthara":"<page token ของ wanthara>","orx_coconut":"<page token ของ orx_coconut>"}
- *  ALLOWED_ORIGIN (Text)   = https://gw-report.pages.dev   ← ห้ามมี / ต่อท้าย (path เช่น /spa, /coconut ใช้ origin เดียวกันได้เลย)
+ *  ALLOWED_ORIGIN (Text)   = https://gw-reports.pages.dev   ← ห้ามมี / หรือ /* ต่อท้าย (path เช่น /spa, /coconut ใช้ origin เดียวกันได้เลย — Origin header ไม่มี path ปนอยู่แล้ว)
  *                            ใส่ได้หลายค่า คั่นด้วย comma: https://gw-report.pages.dev,https://gw-reports.pages.dev
  *  AD_ACCOUNTS    (Text)   = {"wanthara":"2002311060414023","orx_coconut":"<ad account id ของ orx_coconut>"}
  *  PAGE_IDS       (Text, ไม่บังคับ) = {"wanthara":"<page id>","orx_coconut":"<page id>"}
@@ -92,7 +92,7 @@ export default {
     // จะเลือกตอบกลับด้วย origin ที่ตรงกับคนที่เรียกมา (CORS header ใส่ได้ทีละค่าเท่านั้น)
     const allowedList = (env.ALLOWED_ORIGIN || "*")
       .split(",")
-      .map((s) => s.trim().replace(/\/+$/, ""))
+      .map((s) => s.trim().replace(/\/\*$/, "").replace(/\/+$/, "")) // ตัด "/*" หรือ "/" ต่อท้ายทิ้ง — Origin header ไม่มี path ปนอยู่แล้ว
       .filter(Boolean);
     const reqOrigin = (request.headers.get("Origin") || "").replace(/\/+$/, "");
     const origin = allowedList.includes("*")

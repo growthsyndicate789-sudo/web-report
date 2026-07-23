@@ -80,7 +80,6 @@ const HOME_DOC_HTML = `
         <code style="display:block;margin-top:6px;padding:8px;background:#04150E;border-radius:6px;">"เพิ่มลูกค้าใหม่ชื่อ [ชื่อแบรนด์ลูกค้า] client_id คือ [xxx] — ตั้งค่าใน Cloudflare Variables เรียบร้อยแล้ว ช่วยสร้างหน้า dashboard ให้หน่อย แล้ว commit push ขึ้น GitHub ให้ด้วย"</code></li>
       <li>Claude Code จะสร้างไฟล์หน้าเว็บให้เองตาม pattern เดียวกับลูกค้ารายอื่น (อ่านวิธีทำจากไฟล์ <code>AGENTS.md</code> ในโปรเจกต์) แล้ว push ขึ้น GitHub ให้ทันที</li>
       <li>เว็บจะขึ้นให้อัตโนมัติภายในไม่กี่นาทีหลัง push (Cloudflare Pages ต่อกับ GitHub ไว้แล้ว ไม่ต้องอัปโหลดไฟล์เองอีก)</li>
-      <li class="warn">⚠️ ถ้ารู้ <b>AOV</b> (ยอดขายเฉลี่ยต่อลูกค้า 1 ราย) ของลูกค้ารายนี้แล้ว บอก Claude Code ไปในประโยคเดียวกันด้วย ไม่งั้นจะใส่เป็นค่าประมาณไปก่อน</li>
     </ul>
   </li>
 </ol>

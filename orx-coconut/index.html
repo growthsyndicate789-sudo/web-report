@@ -91,7 +91,6 @@ const {useState, useMemo, useEffect, useRef} = React;
 const WORKER      = "https://report-backend.growthsyndicate789.workers.dev";
 const CLIENT_ID   = "orx_coconut";
 const CLIENT_NAME = "ORX Tropical Selection"; // TODO: แก้ชื่อลูกค้าให้ตรงตามที่ต้องการแสดงบนหน้าเว็บ
-const AOV         = 1500;   // TODO: แก้เป็นยอดขายเฉลี่ย/ลูกค้า 1 ราย ของลูกค้ารายนี้ (ปัจจุบันใช้ค่าเดียวกับ wanthara)
 const REFRESH_MIN = 0; // 0 = ปิดรีเฟรชอัตโนมัติ (user กดปุ่มรีเฟรชเอง) — กันชน rate limit ของ Meta API
 
 const C = {bg:"#081A14",bg2:"#0B241A",panel:"#0F2E22",panelHi:"#143A2B",line:"#1E4736",
@@ -343,12 +342,11 @@ function App(){
   const agg=useMemo(()=>{
     // แปลงข้อมูลดิบ (จากยอดรวมทั้งช่วงของ Meta หรือจากการบวกรายวัน) → ตัวชี้วัดที่หน้าจอใช้
     const derive=b=>({...b,
-      revenue:b.closed*AOV,cpm:b.messages?b.spend/b.messages:0,
+      cpm:b.messages?b.spend/b.messages:0,
       ctr:b.impressions?(b.clicks/b.impressions)*100:0, cpc:b.clicks?b.spend/b.clicks:0,
       cpmImp:b.impressions?(b.spend/b.impressions)*1000:0,
       frequency:b.reach?b.impressions/b.reach:0,
-      cpa:b.closed?b.spend/b.closed:0,
-      roas:b.spend?(b.closed*AOV)/b.spend:0});
+      cpa:b.closed?b.spend/b.closed:0});
     const fromDays=a=>({spend:sum(a,"spend"),reach:sum(a,"reach"),impressions:sum(a,"impressions"),
       clicks:sum(a,"clicks"),messages:sum(a,"messages"),closed:sum(a,"closed"),
       reactions:sum(a,"reactions"),comments:sum(a,"comments")});

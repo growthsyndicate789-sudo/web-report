@@ -35,8 +35,8 @@ linter in this project. Don't introduce one unless explicitly asked.
 - `wanthara-spa/index.html`, `orx-coconut/index.html`, and `tamrap-wan/index.html`
   share nearly identical CSS and JS scaffolding (color theme, layout,
   chart/table components). Each file only differs in a small config block
-  near the top of the script (`WORKER`, `CLIENT_ID`, `CLIENT_NAME`, `AOV`,
-  etc.) and client-specific copy.
+  near the top of the script (`WORKER`, `CLIENT_ID`, `CLIENT_NAME`, etc.)
+  and client-specific copy.
 - **There is no shared template/import mechanism.** If you change shared
   logic, styling, or a bug fix that isn't client-specific, apply the same
   change to *every* client `index.html` file, not just the one you're
@@ -105,8 +105,8 @@ When adding a new endpoint or client-facing behavior, keep the same
 6. Create a new folder (e.g. `new-client/index.html`) by copying an
    existing client dashboard (`wanthara-spa/index.html` is a good
    template) and updating the config block (`WORKER`, `CLIENT_ID`,
-   `CLIENT_NAME`, `AOV`). The folder name can be anything — it doesn't
-   need to match `CLIENT_ID`.
+   `CLIENT_NAME`). The folder name can be anything — it doesn't need to
+   match `CLIENT_ID`.
 
 ## Secrets & Security
 

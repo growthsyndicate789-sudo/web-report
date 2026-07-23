@@ -91,7 +91,6 @@ const {useState, useMemo, useEffect, useRef} = React;
 const WORKER      = "https://report-backend.growthsyndicate789.workers.dev";
 const CLIENT_ID   = "tamrap_wan";
 const CLIENT_NAME = "ตำรับว่าน";
-const AOV         = 1500;   // TODO: ยังไม่ทราบ AOV จริงของตำรับว่าน — ใช้ placeholder ไปก่อน ต้องแก้เมื่อรู้ตัวเลขจริง
 const REFRESH_MIN = 0; // 0 = ปิดรีเฟรชอัตโนมัติ (user กดปุ่มรีเฟรชเอง) — กันชน rate limit ของ Meta API
 
 const C = {bg:"#081A14",bg2:"#0B241A",panel:"#0F2E22",panelHi:"#143A2B",line:"#1E4736",
@@ -324,12 +323,11 @@ function App(){
   const agg=useMemo(()=>{
     // แปลงข้อมูลดิบ (จากยอดรวมทั้งช่วงของ Meta หรือจากการบวกรายวัน) → ตัวชี้วัดที่หน้าจอใช้
     const derive=b=>({...b,
-      revenue:b.closed*AOV,cpm:b.messages?b.spend/b.messages:0,
+      cpm:b.messages?b.spend/b.messages:0,
       ctr:b.impressions?(b.clicks/b.impressions)*100:0, cpc:b.clicks?b.spend/b.clicks:0,
       cpmImp:b.impressions?(b.spend/b.impressions)*1000:0,
       frequency:b.reach?b.impressions/b.reach:0,
-      cpa:b.closed?b.spend/b.closed:0,
-      roas:b.spend?(b.closed*AOV)/b.spend:0});
+      cpa:b.closed?b.spend/b.closed:0});
     const fromDays=a=>({spend:sum(a,"spend"),reach:sum(a,"reach"),impressions:sum(a,"impressions"),
       clicks:sum(a,"clicks"),messages:sum(a,"messages"),closed:sum(a,"closed"),
       reactions:sum(a,"reactions"),comments:sum(a,"comments")});
@@ -527,7 +525,7 @@ function Overview({agg,days,delta,compareLabel,period}){
       <Kpi icon="target" label="ต้นทุนต่อการซื้อ" value={c.closed?fmtB(c.cpa):"—"} delta={delta(c.cpa,p.cpa)} invert accent={C.gold} compareLabel={compareLabel}/>
     </div>
     {c.closed>0
-      ? <Note color={C.brand}>ยอดซื้อที่ Meta track ได้ <b className="num">{fmtN(c.closed)}</b> ราย · ประมาณการยอดขาย <b className="num">{fmtB(c.revenue)}</b> (× AOV {fmtB(AOV)})</Note>
+      ? <Note color={C.brand}>ยอดซื้อที่ Meta track ได้ <b className="num">{fmtN(c.closed)}</b> ราย</Note>
       : <Note color={C.warn}>แคมเปญนี้เป็นแบบ <b>Messages</b> — ตัวเลขที่วัดผลได้จริงคือ "คนทัก" และ "ต้นทุน/การทัก" ส่วนยอดขายต้องดูจากที่ร้านบันทึกเอง</Note>}
     <Card>
       <div style={{fontWeight:600}}>คนทัก vs ต้นทุน/การทัก รายวัน</div>
